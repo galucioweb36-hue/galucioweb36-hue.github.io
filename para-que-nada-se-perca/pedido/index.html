@@ -186,6 +186,7 @@
   #pedido .etiqueta{color:var(--ouro-escuro);}
   #pedido .caixa-form{box-shadow:0 14px 34px rgba(60,40,20,0.10);border:1px solid var(--linha);}
 </style>
+<style>.vantagens{margin:0 0 22px;padding-left:22px}.vantagens li{margin:0 0 9px;line-height:1.5}</style>
 </head>
 <body>
 
@@ -195,18 +196,25 @@
     <div><b>Para que Nada se Perca</b><span>Devocional diário · <span class="valor-preco">R$ 65,00</span> com frete</span></div>
   </div>
 </div>
-<div class="wrap"><a class="voltar" href="../">&larr; Voltar para a apresentação do livro</a></div>
 
 <!-- ======================= PEDIDO ======================= -->
 <section id="pedido">
   <div class="wrap">
     <span class="etiqueta">Pré-venda</span>
+    <h2 style="font-size:1.5rem;margin:10px 0 12px">O que você leva neste devocional</h2>
+    <ul class="vantagens">
+      <li><b>365 devocionais</b>, um para cada dia do ano, direto da Palavra pregada.</li>
+      <li><b>A Bíblia inteira em um ano</b>: a leitura do dia no alto de cada página.</li>
+      <li><b>Texto bíblico por extenso</b> (ARA), explicado no contexto, sem tirar versículo do lugar.</li>
+      <li><b>Aplicação para a sua vida</b>, uma pergunta para refletir e uma oração.</li>
+      <li><b>Datas especiais</b> com devocional próprio: Páscoa, Pentecostes, Dia das Mães, Dia dos Pais e Advento.</li>
+    </ul>
     <h1 style="font-size:1.9rem;margin:10px 0 14px">Para onde enviamos o seu livro?</h1>
-    <p>Preencha seu nome, WhatsApp e o endereço de entrega. O pagamento vem logo em seguida, no PagBank.</p>
+    <p>Preencha seus dados e o endereço de entrega. O pagamento vem logo em seguida, no PagBank.</p>
 
     <div class="caixa-form">
       <div class="resumo-preco"><span>Para que Nada se Perca</span><b class="valor-preco">R$ 65,00</b></div>
-      <p class="aviso-datas">Os livros ainda não chegaram da gráfica. Assim que chegarem, são postados pelos Correios e o código de rastreio chega no seu e-mail.</p>
+      <p class="aviso-datas">Devocional com 365 leituras, uma para cada dia do ano, formato 16 x 23 cm, texto bíblico na ARA. Frete incluso, envio pelos Correios. <b>Previsão de chegada: antes de 15 de dezembro.</b> O código de rastreio chega no seu e-mail.</p>
 
       <div id="etapa-endereco">
         <form id="entrega" novalidate>
@@ -220,6 +228,16 @@
               <label for="zap">WhatsApp com DDD</label>
               <input type="tel" id="zap" autocomplete="tel" inputmode="numeric" placeholder="(94) 99999-9999">
               <span class="recado" id="erro-zap"></span>
+            </div>
+            <div class="campo">
+              <label for="email">E-mail (para a confirmação e o rastreio)</label>
+              <input type="email" id="email" autocomplete="email" placeholder="voce@exemplo.com">
+              <span class="recado" id="erro-email"></span>
+            </div>
+            <div class="campo">
+              <label for="email2">Confirme o e-mail</label>
+              <input type="email" id="email2" autocomplete="off" placeholder="Digite o e-mail de novo">
+              <span class="recado" id="erro-email2"></span>
             </div>
             <div class="campo">
               <label class="marcar"><input type="checkbox" id="presente"> É presente: vou enviar para outra pessoa</label>
@@ -271,7 +289,7 @@
         <p style="margin:8px 0 0;color:var(--ardosia)">Guarde o número do seu cadastro. Se precisar falar sobre o pedido, é só citar este número.</p>
         <div class="codigo" id="codigo-pedido"></div>
         <a class="btn btn-ouro btn-cheio" href="#" id="botao-pagar" target="_blank" rel="noopener">Pagar <span class="valor-preco">R$ 65,00</span> no PagBank</a>
-        <div class="lembrete">No PagBank, pague com <b>o mesmo nome</b> que você escreveu aqui. É assim que o pagamento é ligado ao seu endereço. Lá você informa o seu e-mail, e é por ele que chegam a confirmação e o código de rastreio.</div>
+        <div class="lembrete">No PagBank, pague com <b>o mesmo nome</b> que você escreveu aqui. É assim que o pagamento é ligado ao seu endereço. A confirmação e o código de rastreio chegam no e-mail que você informou aqui.</div>
         <div class="resumo" id="resumo"></div>
       </div>
     </div>
@@ -284,6 +302,7 @@
 <form id="envio-oculto" method="POST" target="destino-entrega" style="display:none;">
   <input type="hidden" id="h-nome">
   <input type="hidden" id="h-zap">
+  <input type="hidden" id="h-email">
   <input type="hidden" id="h-endereco">
 </form>
 
@@ -297,7 +316,7 @@
   // Formulario proprio desta venda (criado pelo VPS em 19/10/2026). NAO usar o da igreja nem o do Pedro.
   var FORM = {
     action: 'https://docs.google.com/forms/d/e/1FAIpQLSf2fZCgKWAM_14dAebRpkeKKgAV_fnH7RQePSJ3GmGRv2GeSg/formResponse',   // "Venda Instagram - Para que Nada se Perca (Correios)"
-    nome: 'entry.1461855004', zap: 'entry.1108836016', endereco: 'entry.1100623535'
+    nome: 'entry.1461855004', zap: 'entry.1108836016', endereco: 'entry.1100623535', email: 'entry.1468658901'
   };
   // ==========================================================================================
 
@@ -309,6 +328,7 @@
     oculto.action = FORM.action;
     document.getElementById('h-nome').name = FORM.nome;
     document.getElementById('h-zap').name = FORM.zap;
+    document.getElementById('h-email').name = FORM.email;
     document.getElementById('h-endereco').name = FORM.endereco;
   }
 
@@ -317,7 +337,7 @@
     document.getElementById('campo-destinatario').hidden = !this.checked;
     if (this.checked) document.getElementById('destinatario').focus();
   });
-  ['nome','zap','destinatario','cep','rua','numero'].forEach(function(id){
+  ['nome','zap','email','email2','destinatario','cep','rua','numero'].forEach(function(id){
     document.getElementById(id).addEventListener('input', function(){
       this.classList.remove('erro');
       var r = document.getElementById('erro-' + id);
@@ -386,6 +406,8 @@
     if (val('nome').split(' ').filter(Boolean).length < 2){ el = falha('nome','Escreva nome e sobrenome.'); primeiro = primeiro || el; }
     var presente = document.getElementById('presente').checked;
     if (presente && val('destinatario').split(' ').filter(Boolean).length < 2){ el = falha('destinatario','Escreva nome e sobrenome de quem recebe.'); primeiro = primeiro || el; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('email'))){ el = falha('email','Confere o e-mail: parece que falta algo.'); primeiro = primeiro || el; }
+    else if (val('email').toLowerCase() !== val('email2').toLowerCase()){ el = falha('email2','Os dois e-mails precisam ser iguais.'); primeiro = primeiro || el; }
     if (val('zap').replace(/\D/g,'').length < 10){ el = falha('zap','Precisa do DDD e do número.'); primeiro = primeiro || el; }
     if (val('cep').replace(/\D/g,'').length !== 8){ el = falha('cep','CEP tem 8 números.'); primeiro = primeiro || el; }
     if (val('rua').length < 3){ el = falha('rua','Falta a rua.'); primeiro = primeiro || el; }
@@ -399,6 +421,7 @@
 
     document.getElementById('h-nome').value = val('nome');
     document.getElementById('h-zap').value = val('zap');
+    document.getElementById('h-email').value = val('email');
     // o sync.py do VPS separa o codigo e o tipo de entrega deste campo
     document.getElementById('h-endereco').value = 'PEDIDO ' + pedido + ' | CORREIO | ' + endereco;
 
@@ -419,7 +442,7 @@
     else { botao.removeAttribute('href'); botao.style.opacity = '0.55'; botao.textContent = 'Link de pagamento em breve'; }
     document.getElementById('codigo-pedido').textContent = 'Cadastro ' + pedido;
     document.getElementById('resumo').innerHTML =
-      '<b>Comprador:</b> ' + val('nome') + '<br><b>WhatsApp:</b> ' + val('zap') +
+      '<b>Comprador:</b> ' + val('nome') + '<br><b>WhatsApp:</b> ' + val('zap') + '<br><b>E-mail:</b> ' + val('email') +
       '<br><b>Entrega:</b> ' + endereco.replace('PRESENTE PARA ', 'presente para ').replace(' | ', '<br>');
     document.getElementById('etapa-endereco').style.display = 'none';
     var p = document.getElementById('pagamento');
