@@ -451,5 +451,15 @@
   }
 })();
 </script>
+<script>
+  // quem vem do botao de compra cai direto no formulario (sem animacao, depois que a pagina carrega)
+  window.addEventListener('load', function(){
+    if (location.hash !== '#endereco') return;
+    var h = document.documentElement, antes = h.style.scrollBehavior;
+    h.style.scrollBehavior = 'auto';
+    document.getElementById('endereco').scrollIntoView();
+    h.style.scrollBehavior = antes;
+  });
+</script>
 </body>
 </html>
