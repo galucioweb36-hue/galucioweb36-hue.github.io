@@ -195,6 +195,29 @@
     .campo.metade.lado{grid-column:span 3;}
   }
 </style>
+<style>
+  .resumo ul,.quem ul{list-style:none;margin:18px 0 0;padding:0}
+  .resumo li,.quem li{position:relative;padding:12px 0 12px 32px;border-bottom:1px solid var(--linha)}
+  .resumo li::before,.quem li::before{content:"✓";position:absolute;left:4px;color:var(--ouro-escuro);font-weight:700}
+  section.quem{background:var(--cacau);color:#f4f1ec}
+  section.quem h2{color:#fff} section.quem .etiqueta{color:var(--ouro-claro)}
+  section.quem li{border-color:#4a3826} section.quem li::before{color:var(--ouro-claro)}
+  section.quem h3{margin:30px 0 0;color:var(--ouro-claro)}
+  section.quem ul.nao li::before{content:"×"}
+  .seguro{margin-top:26px;padding:20px;border:1px solid var(--linha);border-radius:14px;background:var(--branco)}
+  .seguro p{margin:0 0 10px} .seguro p:last-child{margin:0}
+  @media (max-width:720px){
+    header.topo{padding-top:18px}
+    header.topo img{max-height:250px;width:auto;margin:0 auto 6px;display:block}
+    header.topo h1{font-size:2rem;margin:6px 0}
+    header.topo .sub{font-size:1rem;line-height:1.5;margin-bottom:10px}
+    header.topo .selos{order:2;margin-top:14px}
+    header.topo .datas{order:1}
+    header.topo .topo-grade{gap:8px}
+    header.topo .topo-texto{display:flex;flex-direction:column;align-items:center}
+    header.topo .compra{order:0;margin:8px 0 10px}
+  }
+</style>
 </head>
 <body>
 
@@ -210,11 +233,47 @@
       <ul class="selos">
         <li>412 páginas</li><li>16 × 23 cm</li><li>Texto bíblico ARA</li><li>Envio pelos Correios</li>
       </ul>
-      <p class="datas">Envio assim que os livros chegarem da gráfica.</p>
-      <a class="btn btn-cacau compra" href="pedido/">Quero o meu exemplar</a>
+      <p class="datas">Previsão de chegada: antes de 15 de dezembro.</p>
+      <a class="btn btn-cacau compra" href="pedido/#etapa-endereco">Quero o meu exemplar</a>
     </div>
   </div>
 </header>
+
+<!-- ======================= RESUMO ======================= -->
+<section class="resumo">
+  <div class="wrap">
+    <span class="etiqueta">Em resumo</span>
+    <h2>O que você recebe</h2>
+    <ul>
+      <li>365 porções, uma para cada dia do ano</li>
+      <li>A leitura da Bíblia inteira em um ano, marcada em cada página</li>
+      <li>Texto bíblico na versão Almeida Revista e Atualizada</li>
+      <li>412 páginas, formato 16 × 23 cm</li>
+      <li>Envio pelos Correios para todo o Brasil, já incluído nos R$ 65,00</li>
+    </ul>
+    <div class="cta"><a class="btn btn-cacau compra" href="pedido/#etapa-endereco">Quero o meu exemplar · <span class="valor-preco">R$ 65,00</span></a><small>Pix ou cartão, pelo PagBank</small></div>
+  </div>
+</section>
+
+<!-- ======================= PARA QUEM ======================= -->
+<section class="quem">
+  <div class="wrap">
+    <span class="etiqueta">Veja se é para você</span>
+    <h2>Para quem é este devocional</h2>
+    <ul>
+      <li>Para quem já começou o ano lendo a Bíblia e parou no meio do caminho</li>
+      <li>Para quem ouve a mensagem no domingo e quer que ela chegue à semana</li>
+      <li>Para quem quer entender o texto no contexto antes de aplicar à vida</li>
+      <li>Para ler sozinho, em casa com a família ou em um grupo pequeno</li>
+    </ul>
+    <h3>Não é para você se</h3>
+    <ul class="nao">
+      <li>procura frases prontas de vitória ou promessa de prosperidade</li>
+      <li>quer um livro que substitua a leitura da própria Bíblia</li>
+    </ul>
+  </div>
+</section>
+
 
 <!-- ======================= HISTORIA ======================= -->
 <section class="claro">
@@ -225,7 +284,7 @@
     <div class="versiculo">“Recolhei os pedaços que sobraram, para que nada se perca.”<cite>João 6:12</cite></div>
     <p>Todo domingo um sermão é servido à igreja depois de dias de estudo e oração. Mas na segunda-feira a vida volta a correr, e boa parte do que foi ouvido fica pelo caminho. Este livro nasceu dessa ordem de Jesus: recolhi os pedaços dos meus sermões e reparti em porções do tamanho de um dia, para que o alimento chegue também à segunda-feira, à quinta à noite e àquela manhã difícil em que ninguém está pregando para você.</p>
     <p>São 365 devocionais, um para cada dia do ano, e o livro serve para este ano e para os seguintes. Quando os sermões se esgotaram, segui pelo mesmo caminho que o púlpito sempre segue: as grandes doutrinas das cartas de Paulo, levadas à vida prática, alternadas com a sabedoria dos Salmos, de Provérbios, de Eclesiastes e de Lamentações.</p>
-    <div class="cta"><a class="btn btn-cacau compra" href="pedido/">Quero o meu exemplar · <span class="valor-preco">R$ 65,00</span></a><small>Frete incluso · envio assim que o livro chegar</small></div>
+    <div class="cta"><a class="btn btn-cacau compra" href="pedido/#etapa-endereco">Quero o meu exemplar · <span class="valor-preco">R$ 65,00</span></a><small>Frete incluso · chegada prevista antes de 15 de dezembro</small></div>
   </div>
 </section>
 
@@ -250,7 +309,7 @@
         <li><b>Oração</b><span>Uma oração para fazer sua ou usar como ponto de partida para as suas próprias palavras.</span></li>
       </ol>
     </div>
-    <div class="cta"><a class="btn btn-cacau compra" href="pedido/">Garantir o meu exemplar · <span class="valor-preco">R$ 65,00</span></a><small>Frete incluso · envio assim que o livro chegar</small></div>
+    <div class="cta"><a class="btn btn-cacau compra" href="pedido/#etapa-endereco">Garantir o meu exemplar · <span class="valor-preco">R$ 65,00</span></a><small>Frete incluso · chegada prevista antes de 15 de dezembro</small></div>
   </div>
 </section>
 
@@ -269,7 +328,7 @@
       <div class="cartao"><h3>Para ler junto</h3><p>Casais e famílias podem ler a mesma página e conversar sobre a pergunta à mesa.</p></div>
       <div class="cartao"><h3>Para estudar em grupo</h3><p>Pequenos grupos e células podem escolher um devocional da semana e ler juntos o capítulo de onde saiu o texto.</p></div>
     </div>
-    <div class="cta"><a class="btn btn-cacau compra" href="pedido/">Quero começar o ano com este devocional · <span class="valor-preco">R$ 65,00</span></a><small>Frete incluso · envio assim que o livro chegar</small></div>
+    <div class="cta"><a class="btn btn-cacau compra" href="pedido/#etapa-endereco">Quero começar o ano com este devocional · <span class="valor-preco">R$ 65,00</span></a><small>Frete incluso · chegada prevista antes de 15 de dezembro</small></div>
   </div>
 </section>
 
@@ -283,7 +342,7 @@
       <p>Pastor da Nossa Igreja Marabá, no Pará, há mais de vinte anos prega em comunidades por todo o país. É também Tenente-Coronel do Corpo de Bombeiros Militar do Pará, onde comanda o 5º Grupamento Bombeiro Militar.</p>
       <p>Escreve e fala sobre religiosidade saudável e vida em comunidade para mais de 160 mil pessoas no Instagram, em <a href="https://instagram.com/prfelipegalucio" style="color:var(--ouro-escuro)">@prfelipegalucio</a>. É autor de <i>RESET</i>, <i>O Pedro dos Milagres</i> e <i>Quando a Igreja Mata</i>.</p>
     </div>
-    <div class="cta"><a class="btn btn-cacau compra" href="pedido/">Quero o meu exemplar · <span class="valor-preco">R$ 65,00</span></a><small>Frete incluso · envio assim que o livro chegar</small></div>
+    <div class="cta"><a class="btn btn-cacau compra" href="pedido/#etapa-endereco">Quero o meu exemplar · <span class="valor-preco">R$ 65,00</span></a><small>Frete incluso · chegada prevista antes de 15 de dezembro</small></div>
   </div>
 </section>
 
@@ -313,17 +372,32 @@
       <li><b>Recebe a confirmação por e-mail</b> assim que o pagamento for conferido.</li>
       <li><b>O livro vai pelos Correios</b>, e o código de rastreio chega no seu e-mail.</li>
     </ol>
-    <div class="cta"><a class="btn btn-cacau compra" href="pedido/">Fazer o meu pedido · <span class="valor-preco">R$ 65,00</span></a><small>Frete incluso · envio assim que o livro chegar</small></div>
+    <div class="cta"><a class="btn btn-cacau compra" href="pedido/#etapa-endereco">Fazer o meu pedido · <span class="valor-preco">R$ 65,00</span></a><small>Frete incluso · chegada prevista antes de 15 de dezembro</small></div>
   </div>
 </section>
 
 <!-- ======================= PERGUNTAS ======================= -->
+
+<section>
+  <div class="wrap">
+    <span class="etiqueta">Compra tranquila</span>
+    <h2>Antes de pagar, saiba</h2>
+    <div class="seguro">
+      <p><strong>Quando chega.</strong> Previsão de chegada: antes de 15 de dezembro. O código de rastreio é enviado a você.</p>
+      <p><strong>Se quiser desistir.</strong> Em compra feita pela internet, você pode desistir em até 7 dias depois de receber o livro e receber o seu dinheiro de volta.</p>
+      <p><strong>Como pagar.</strong> Pix ou cartão, no ambiente do PagBank.</p>
+    </div>
+  </div>
+</section>
+
 <section class="claro">
   <div class="wrap">
     <span class="etiqueta">Perguntas</span>
     <h2>Antes de pedir</h2>
     <details><summary>O frete está incluído?</summary><p>Está. O valor de <span class="valor-preco">R$ 65,00</span> já inclui o envio pelos Correios para qualquer lugar do Brasil.</p></details>
-    <details><summary>Quando o livro chega?</summary><p><span class="prazo-envio">Os livros ainda não chegaram da gráfica; os envios pelos Correios começam assim que chegarem.</span> Quando o seu livro for postado, o código de rastreio chega no seu e-mail.</p></details>
+    <details><summary>Quando o livro chega?</summary>
+      <p>Previsão de chegada: antes de 15 de dezembro. Assim que o seu for postado, você recebe o código de rastreio.</p>
+    </details>
     <details><summary>Posso começar depois de janeiro?</summary><p>Pode. Cada página tem a data, então é só começar pelo dia em que você estiver. O plano de leitura também pode ser retomado de qualquer ponto.</p></details>
     <details><summary>Serve para quem está começando na fé?</summary><p>Serve. A linguagem é clara, cada texto é explicado antes de ser aplicado, e a oração do fim ajuda quem ainda não sabe bem como orar.</p></details>
     <details><summary>Posso dar de presente?</summary><p>Pode, e é uma ótima ideia para o fim do ano. No formulário, escreva o seu nome, marque que é presente e coloque o nome e o endereço de quem vai receber.</p></details>
@@ -336,8 +410,8 @@
   <div class="wrap" style="text-align:center">
     <span class="etiqueta">Pré-venda</span>
     <h2>Comece o ano com uma porção da Palavra por dia</h2>
-    <p>R$ 65,00 com frete incluso para todo o Brasil. Envio assim que os livros chegarem da gráfica.</p>
-    <a class="btn btn-ouro compra" href="pedido/">Quero o meu exemplar</a>
+    <p>R$ 65,00 com frete incluso para todo o Brasil. Previsão de chegada: antes de 15 de dezembro.</p>
+    <a class="btn btn-ouro compra" href="pedido/#etapa-endereco">Quero o meu exemplar</a>
   </div>
 </section>
 
@@ -347,7 +421,7 @@
 <div class="flutuante" id="flutuante" aria-hidden="true">
   <div class="flutuante-dentro">
     <div class="flutuante-texto"><b class="valor-preco">R$ 65,00</b><span>frete incluso</span></div>
-    <a class="btn btn-ouro compra" href="pedido/" tabindex="-1">Comprar</a>
+    <a class="btn btn-ouro compra" href="pedido/#etapa-endereco" tabindex="-1">Comprar</a>
   </div>
 </div>
 
