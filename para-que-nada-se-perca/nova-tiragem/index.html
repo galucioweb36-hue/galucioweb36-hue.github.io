@@ -24,7 +24,7 @@ p{margin:0 0 14px}
 .topo h1{font-size:1.75rem;color:#fff}
 .topo p{margin:8px 0 0;color:#e6d8c0}
 .topo .selo{color:var(--ouro-claro);font-weight:700;margin:0 0 6px}
-main{padding:28px 0 50px}
+main.wrap{padding:28px 22px 50px}
 .aviso{background:var(--papel-2);border-radius:10px;padding:18px 20px;margin:20px 0 26px}
 .aviso p:last-child{margin:0}
 label{display:block;font-weight:700;margin:18px 0 5px}
@@ -100,6 +100,7 @@ function mascara(e){let v=e.target.value.replace(/\D/g,'');if(v.length>11&&v.sta
   const m=v.length>10?7:6;
   e.target.value=v.length>6?`(${v.slice(0,2)}) ${v.slice(2,m)}-${v.slice(m)}`:v.length>2?`(${v.slice(0,2)}) ${v.slice(2)}`:v;}
 $('telefone').addEventListener('input',mascara);$('whatsapp').addEventListener('input',mascara);
+['nome','email','telefone','whatsapp','qtd'].forEach(c=>$(c).addEventListener('input',()=>erro(c)));
 $('mesmo').addEventListener('change',()=>{$('bloco-zap').hidden=$('mesmo').checked;if(!$('mesmo').checked)$('whatsapp').focus();});
 document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{$('qtd').value=Math.min(100,Math.max(1,(parseInt($('qtd').value)||1)+ +b.dataset.s));erro('qtd');}));
 $('f').addEventListener('submit',async ev=>{
