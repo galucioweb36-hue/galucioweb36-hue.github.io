@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para que Nada se Perca: lista de interesse</title>
+<meta name="description" content="O devocional esgotou. Deixe seu nome se você gostaria de um exemplar de uma possível nova tiragem.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Para que Nada se Perca: lista de interesse">
+<meta property="og:description" content="O devocional esgotou. Deixe seu nome se você gostaria de um exemplar de uma possível nova tiragem.">
+<meta property="og:image" content="https://galucioweb36-hue.github.io/para-que-nada-se-perca/img/livro-email.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Karla:wght@400;700&display=swap">
+<style>
+:root{--cacau:#2a1d13;--papel:#f6f1e8;--papel-2:#ece3d3;--linha:#b9a88d;--ardosia:#5f5041;--ouro:#c8933a;--ouro-claro:#e2b867;--erro:#a8321f}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--papel);color:var(--cacau);font:18px/1.55 Karla,system-ui,sans-serif}
+h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:600;line-height:1.2;margin:0;text-wrap:balance}
+p{margin:0 0 14px}
+.wrap{max-width:600px;margin:0 auto;padding:0 22px}
+.topo{background:#2a1d13 radial-gradient(120% 90% at 75% 0%,#5a3e22 0%,#2a1d13 62%,#1e140c 100%);color:#f7efe1;padding:30px 0}
+.topo .wrap{display:flex;gap:22px;align-items:center}
+.topo img{width:118px;height:auto;flex:none;filter:drop-shadow(0 14px 18px rgba(0,0,0,.5))}
+.topo h1{font-size:1.75rem;color:#fff}
+.topo p{margin:8px 0 0;color:#e6d8c0}
+.topo .selo{color:var(--ouro-claro);font-weight:700;margin:0 0 6px}
+main{padding:28px 0 50px}
+.aviso{background:var(--papel-2);border-radius:10px;padding:18px 20px;margin:20px 0 26px}
+.aviso p:last-child{margin:0}
+label{display:block;font-weight:700;margin:18px 0 5px}
+input{width:100%;font:inherit;padding:13px 14px;border:1px solid var(--linha);border-radius:8px;background:#fff;color:inherit}
+input:focus-visible,button:focus-visible{outline:3px solid var(--ouro);outline-offset:1px}
+input[aria-invalid=true]{border:2px solid var(--erro)}
+.marca{display:flex;gap:10px;align-items:center;font-weight:400;margin:10px 0 0;padding:6px 0}
+.marca input{width:22px;height:22px;flex:none;accent-color:var(--cacau)}
+.recado{color:var(--erro);font-weight:700;font-size:.92rem;margin:5px 0 0}
+.qtd{display:flex;gap:8px;max-width:210px}
+.qtd input{text-align:center;-moz-appearance:textfield}
+.qtd button{width:54px;flex:none;font:700 1.4rem/1 Karla,sans-serif;border:1px solid var(--linha);border-radius:8px;background:var(--papel-2);color:inherit;cursor:pointer}
+.enviar{width:100%;margin-top:26px;padding:17px;font:700 1.1rem Karla,sans-serif;border:0;border-radius:8px;background:var(--cacau);color:#fff;cursor:pointer}
+.enviar:disabled{opacity:.6}
+.priv{font-size:.92rem;color:var(--ardosia);margin-top:16px}
+.isca{position:absolute;left:-9999px}
+#depois h2{font-size:1.7rem;margin-bottom:14px}
+</style>
+</head>
+<body>
+<header class="topo"><div class="wrap">
+  <img src="../img/livro-fechado.webp" alt="Capa do devocional Para que Nada se Perca">
+  <div><p class="selo">Primeira tiragem esgotada</p><h1>Para que Nada se Perca</h1><p>Lista de interesse para uma possível nova tiragem</p></div>
+</div></header>
+<main class="wrap">
+  <div id="antes">
+    <p>Todos os exemplares do devocional foram vendidos, e muita gente ainda procura. Se você gostaria de ter o seu, deixe seus dados. É assim que vou avaliar se vale a pena imprimir mais.</p>
+    <div class="aviso">
+      <p><b>Isto não é compra nem reserva.</b> Você não paga nada agora, não assume compromisso, e a nova tiragem ainda não está garantida.</p>
+      <p>Se ela for confirmada, eu aviso você. A partir da encomenda na gráfica, os livros levam em torno de 20 dias para chegar.</p>
+    </div>
+    <form id="f" novalidate>
+      <label for="nome">Nome completo</label>
+      <input id="nome" name="nome" autocomplete="name" maxlength="120" aria-describedby="e-nome">
+      <p class="recado" id="e-nome" hidden></p>
+      <label for="email">E-mail</label>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="150" aria-describedby="e-email">
+      <p class="recado" id="e-email" hidden></p>
+      <label for="telefone">Telefone com DDD</label>
+      <input id="telefone" name="telefone" type="tel" autocomplete="tel-national" placeholder="(94) 99999-9999" maxlength="20" aria-describedby="e-telefone">
+      <p class="recado" id="e-telefone" hidden></p>
+      <label class="marca"><input type="checkbox" id="mesmo" checked> Meu WhatsApp é este mesmo número</label>
+      <div id="bloco-zap" hidden>
+        <label for="whatsapp">WhatsApp com DDD</label>
+        <input id="whatsapp" name="whatsapp" type="tel" placeholder="(94) 99999-9999" maxlength="20" aria-describedby="e-whatsapp">
+        <p class="recado" id="e-whatsapp" hidden></p>
+      </div>
+      <label for="qtd">Quantos exemplares você gostaria?</label>
+      <div class="qtd"><button type="button" data-s="-1" aria-label="Diminuir">−</button><input id="qtd" name="qtd" inputmode="numeric" value="1" maxlength="3" aria-describedby="e-qtd"><button type="button" data-s="1" aria-label="Aumentar">+</button></div>
+      <p class="recado" id="e-qtd" hidden></p>
+      <div class="isca" aria-hidden="true"><input id="site" name="site" tabindex="-1" autocomplete="off"></div>
+      <button class="enviar" id="enviar">Tenho interesse</button>
+      <p class="recado" id="e-geral" role="alert" hidden></p>
+      <p class="priv">Seus dados serão usados só para falar com você sobre a nova tiragem deste devocional.</p>
+    </form>
+  </div>
+  <div id="depois" tabindex="-1" hidden>
+    <h2>Seu interesse foi registrado</h2>
+    <p id="resumo"></p>
+    <p>Se a nova tiragem for confirmada, eu entro em contato com o valor e a forma de adquirir. Até lá, você não precisa pagar nem fazer mais nada.</p>
+    <p>Obrigado pelo carinho com este projeto.<br><b>Pr. Felipe Galucio</b></p>
+  </div>
+</main>
+<script>
+const API='https://151-247-210-189.nip.io/nova-tiragem';
+const $=i=>document.getElementById(i);
+const MSG={nome:'Escreva seu nome completo.',email:'Confira o e-mail: parece incompleto.',telefone:'Escreva o número com DDD.',whatsapp:'Escreva o WhatsApp com DDD.',qtd:'Escolha de 1 a 100 exemplares.'};
+const TROCA={'gmail.con':'gmail.com','gmail.co':'gmail.com','gmail.com.br':'gmail.com','gmial.com':'gmail.com','gmai.com':'gmail.com','gamil.com':'gmail.com','hotmial.com':'hotmail.com','hotmail.con':'hotmail.com','outlook.con':'outlook.com','yahoo.con':'yahoo.com','icloud.con':'icloud.com'};
+function erro(c,t){const e=$('e-'+c);e.textContent=t||'';e.hidden=!t;if($(c))$(c).setAttribute('aria-invalid',!!t);}
+function num(v){v=v.replace(/\D/g,'');if(/^55\d{10,11}$/.test(v))v=v.slice(2);return /^[1-9]\d{9,10}$/.test(v)?v:'';}
+function mascara(e){let v=e.target.value.replace(/\D/g,'');if(v.length>11&&v.startsWith('55'))v=v.slice(2);v=v.slice(0,11);
+  if(e.target.selectionStart!==e.target.value.length)return;
+  const m=v.length>10?7:6;
+  e.target.value=v.length>6?`(${v.slice(0,2)}) ${v.slice(2,m)}-${v.slice(m)}`:v.length>2?`(${v.slice(0,2)}) ${v.slice(2)}`:v;}
+$('telefone').addEventListener('input',mascara);$('whatsapp').addEventListener('input',mascara);
+$('mesmo').addEventListener('change',()=>{$('bloco-zap').hidden=$('mesmo').checked;if(!$('mesmo').checked)$('whatsapp').focus();});
+document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{$('qtd').value=Math.min(100,Math.max(1,(parseInt($('qtd').value)||1)+ +b.dataset.s));erro('qtd');}));
+$('f').addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  const d={nome:$('nome').value.trim().replace(/\s+/g,' '),email:$('email').value.trim().toLowerCase(),telefone:num($('telefone').value),qtd:$('qtd').value.trim(),site:$('site').value};
+  d.whatsapp=$('mesmo').checked?d.telefone:num($('whatsapp').value);
+  const dom=TROCA[d.email.split('@')[1]],ruim={};
+  if(!/\S+\s+\S+/.test(d.nome))ruim.nome=MSG.nome;
+  if(!/^[^@\s,;<>]+@[^@\s,;<>]+\.[a-z]{2,}$/.test(d.email))ruim.email=MSG.email;
+  else if(dom)ruim.email='Confira o e-mail: seria '+d.email.split('@')[0]+'@'+dom+'?';
+  if(!d.telefone)ruim.telefone=MSG.telefone;
+  if(!$('mesmo').checked&&!d.whatsapp)ruim.whatsapp=MSG.whatsapp;
+  if(!/^\d{1,3}$/.test(d.qtd)||+d.qtd<1||+d.qtd>100)ruim.qtd=MSG.qtd;
+  ['nome','email','telefone','whatsapp','qtd'].forEach(c=>erro(c,ruim[c]));erro('geral');
+  const p=Object.keys(ruim)[0];if(p){$(p).focus();return;}
+  const b=$('enviar');b.disabled=true;b.textContent='Enviando…';
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);
+  try{
+    const r=await fetch(API,{method:'POST',body:new URLSearchParams(d),signal:c.signal}),j=await r.json();
+    if(!j.ok){if(MSG[j.campo]){erro(j.campo,MSG[j.campo]);$(j.campo).focus();return;}throw 0;}
+    $('resumo').textContent=d.nome.split(' ')[0]+', anotei seu interesse em '+(+d.qtd)+(+d.qtd===1?' exemplar.':' exemplares.');
+    $('antes').hidden=true;$('depois').hidden=false;$('depois').focus();scrollTo(0,0);
+  }catch(e){erro('geral','Não consegui registrar agora. Confira a internet e toque de novo em "Tenho interesse".');}
+  finally{clearTimeout(t);b.disabled=false;b.textContent='Tenho interesse';}
+});
+</script>
+</body>
+</html>
